@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart FoodGuard AI screening prototype for recording food sample readings.">
+  <title>Smart FoodGuard AI | Food Screening Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✓</span> Smart FoodGuard <span class="brand-ai">AI</span></a>
+    <span class="prototype-tag">PROTOTYPE DEMO</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SMARTER FOOD SCREENING</p>
+        <h1>Make more informed<br><span>food quality decisions.</span></h1>
+        <p class="hero-text">Enter sample readings to see a preliminary screening result. This demo uses illustrative threshold rules and does not replace laboratory testing.</p>
+        <a class="primary-link" href="#screening">Start screening <span>↓</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">⌁</div>
+        <p class="mini-label">SCREENING WORKFLOW</p>
+        <div class="workflow-step"><b>01</b><span>Enter sample readings</span></div>
+        <div class="workflow-line"></div>
+        <div class="workflow-step"><b>02</b><span>Check against demo ranges</span></div>
+        <div class="workflow-line"></div>
+        <div class="workflow-step"><b>03</b><span>View preliminary result</span></div>
+      </div>
+    </section>
+
+    <section class="screening-section" id="screening">
+      <div class="section-heading">
+        <div><p class="eyebrow">INTERACTIVE DEMO</p><h2>Food sample screening</h2></div>
+        <button class="text-button" id="sampleBtn" type="button">Load sample values ↗</button>
+      </div>
+      <div class="screening-grid">
+        <form class="panel form-panel" id="screeningForm">
+          <label for="foodType">Food sample</label>
+          <select id="foodType" required>
+            <option value="Milk">Milk</option>
+            <option value="Cooking oil">Cooking oil</option>
+            <option value="Water">Water</option>
+            <option value="Custom sample">Custom sample</option>
+          </select>
+          <div class="field-row">
+            <div><label for="reading1">Reading 1</label><input id="reading1" type="number" step="0.1" placeholder="e.g. 6.8" required></div>
+            <div><label for="reading2">Reading 2</label><input id="reading2" type="number" step="0.1" placeholder="e.g. 7.2" required></div>
+          </div>
+          <div class="field-row">
+            <div><label for="reading3">Reading 3</label><input id="reading3" type="number" step="0.1" placeholder="e.g. 5.9" required></div>
+            <div><label for="notes">Sample notes <span>(optional)</span></label><input id="notes" type="text" placeholder="Location, batch, etc."></div>
+          </div>
+          <p class="hint">For this demonstration, readings are illustrative values. They are not calibrated food-safety measurements.</p>
+          <button class="submit-button" type="submit">Analyze sample <span>→</span></button>
+        </form>
+
+        <aside class="panel result-panel" aria-live="polite">
+          <div class="result-top"><span class="result-icon">◎</span><span class="mini-label">SCREENING OUTPUT</span></div>
+          <div id="resultContent" class="empty-result">
+            <h3>Awaiting sample</h3>
+            <p>Enter three readings and select Analyze sample to view the demo output.</p>
+          </div>
+          <div class="result-foot">Demo rule: readings are compared with illustrative ranges. A flagged result means further testing may be appropriate.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow">PROJECT OVERVIEW</p>
+      <h2>Designed as an early screening aid</h2>
+      <div class="feature-grid">
+        <article><span>01</span><h3>Simple input</h3><p>Record three sample measurements in a clear form.</p></article>
+        <article><span>02</span><h3>Rule-based check</h3><p>Compare entered values with configurable demo ranges.</p></article>
+        <article><span>03</span><h3>Understandable output</h3><p>Show a preliminary status and explain the next step.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Smart FoodGuard AI</span><span>Smarter Food Screening. Better-Informed Decisions.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
